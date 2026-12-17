@@ -1,6 +1,6 @@
 # SCT Kuna Decompiler MCP Server
 
-![Version](https://img.shields.io/badge/version-0.2.0-blue)
+![Version](https://img.shields.io/badge/version-0.2.1-blue)
 ![Python](https://img.shields.io/badge/python-3.14%2B-3776AB)
 ![License](https://img.shields.io/badge/license-SCT--PL-green)
 ![MCP](https://img.shields.io/badge/MCP-stdio-050505)
@@ -24,7 +24,7 @@ python -m pip install .
 To install the wheel instead, replace the last command with:
 
 ```bash
-python -m pip install dist/sct_kuna_mcp-0.2.0-py3-none-any.whl
+python -m pip install dist/sct_kuna_mcp-0.2.1-py3-none-any.whl
 ```
 
 Be sure `sct-kuna-mcp` and `kuna` on `PATH`. Both clients below use stdio.
@@ -80,15 +80,17 @@ exec sct-kuna-mcp
 Optional:
 
 ```json
+{
   "mcpServers": {
     "sct-kuna-mcp": {
       "command": "sh",
       "args": ["-c", "/opt/scttools/mcp/sct-kuna-mcp/sct-run.sh"]
-    },
+    }
   }
+}
 ```
 
-## How tu use
+## How to use
 
 Ask your agent: `Summarize ./app, then decompile main and list its callers.`
 
@@ -113,6 +115,17 @@ The server never executes the input or exports files.
 
 Pass `next_offset` as `offset` until null. Pages default to 25 rows, max 100.
 Replies are capped at 64 KiB. Each Kuna process times out after 120 seconds.
+
+## How to build
+
+Run from the repository root (I am using python 3.14+):
+
+```bash
+python -m pip install build
+python -m build
+```
+
+This creates a wheel (`.whl`) and a source archive (`.tar.gz`) in `dist/`.
 
 ## Test
 
