@@ -5,6 +5,19 @@ Versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-12-17
+
+### Added
+
+- PyPI classifiers, search keywords and links to the repository, issue tracker
+  and changelog.
+- Build instructions for the wheel and source distribution.
+- An optional pyenv wrapper example for MCP clients.
+
+### Fixed
+
+- Corrected the optional Oh My Pi JSON example and the usage heading.
+
 ## [0.2.0] - 2026-12-16
 
 ### Added

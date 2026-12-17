@@ -1,15 +1,17 @@
 # SCT Kuna Decompiler MCP Server
 
-![Version](https://img.shields.io/badge/version-0.2.0-blue)
+![Version](https://img.shields.io/badge/version-0.2.1-blue)
 ![Python](https://img.shields.io/badge/python-3.14%2B-3776AB)
 ![License](https://img.shields.io/badge/license-SCT--PL-green)
-![MCP](https://img.shields.io/badge/MCP-stdio-555555)
+![MCP](https://img.shields.io/badge/MCP-stdio-050505)
 
 Kuna Decompiler MCP Server
 
 ## Install
 
-Put [Kuna](https://github.com/Noelo-Lab/kuna) on `PATH`. From the checkout:
+Install [Kuna][01] and be sure it is on `PATH`.
+
+I personally use pyenv, this is an optional part for you:
 
 ```bash
 export PYENV_ROOT="$HOME/.pyenv"
@@ -22,26 +24,32 @@ python -m pip install .
 To install the wheel instead, replace the last command with:
 
 ```bash
-python -m pip install dist/sct_kuna_mcp-0.2.0-py3-none-any.whl
+python -m pip install dist/sct_kuna_mcp-0.2.1-py3-none-any.whl
 ```
 
-Put `sct-kuna-mcp` and `kuna` on `PATH`. Both clients below use stdio.
+Be sure `sct-kuna-mcp` and `kuna` on `PATH`. Both clients below use stdio.
 
-### Binary directories
+### Wrapper for agent configs
 
-Set the allowed directories in the server environment before launch:
+Because I use different `pyenv` versions I have created a wrapper for
+my mcp server. This is totally personal preference.
 
 ```sh
-export SCT_KUNA_MCP_ROOT=/path/to/workspaces
+#!/usr/bin/env sh
+
+set -e
+
+# pyenv setup
+export PYENV_ROOT="$HOME/.pyenv"
+export PATH="$PYENV_ROOT/bin:$PATH"
+
+eval "$(pyenv init -)"
+
+# Select Python version
+pyenv shell 3.14.11
+
+exec sct-kuna-mcp
 ```
-
-Separate absolute paths with `:` on macOS/Linux or `;` on Windows. `~` expands
-at startup. Empty entries, missing directories and filesystem roots prevent
-startup. Restart the server after changes.
-
-With this setting, wrappers can `exec sct-kuna-mcp` without `cd`. If unset,
-the server uses its startup directory. Start it in the workspace, not the
-package directory.
 
 ### OpenCode v2
 
@@ -57,7 +65,7 @@ package directory.
 }
 ```
 
-### Oh-My-~~Pi~~
+### Oh-My-Pi
 
 `.omp/mcp.json`:
 
@@ -69,7 +77,20 @@ package directory.
 }
 ```
 
-## How tu use
+Optional:
+
+```json
+{
+  "mcpServers": {
+    "sct-kuna-mcp": {
+      "command": "sh",
+      "args": ["-c", "/opt/scttools/mcp/sct-kuna-mcp/sct-run.sh"]
+    }
+  }
+}
+```
+
+## How to use
 
 Ask your agent: `Summarize ./app, then decompile main and list its callers.`
 
@@ -95,6 +116,17 @@ The server never executes the input or exports files.
 Pass `next_offset` as `offset` until null. Pages default to 25 rows, max 100.
 Replies are capped at 64 KiB. Each Kuna process times out after 120 seconds.
 
+## How to build
+
+Run from the repository root (I am using python 3.14+):
+
+```bash
+python -m pip install build
+python -m build
+```
+
+This creates a wheel (`.whl`) and a source archive (`.tar.gz`) in `dist/`.
+
 ## Test
 
 After installation, with `cc`, Kuna and Ruff on `PATH`:
@@ -112,3 +144,5 @@ Blue DeviL // SCT
 ## LICENSE
 
 SCT-PL
+
+[01]: https://github.com/Noelo-Lab/kuna
